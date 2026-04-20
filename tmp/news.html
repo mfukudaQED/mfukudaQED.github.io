@@ -1,0 +1,63 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>ニュース一覧</title>
+  <style>
+    body { font-family: sans-serif; background: #fff8fc; padding: 2rem; }
+    .news { border-left: 4px solid #ffc0cb; padding-left: 1rem; margin-bottom: 1.5rem; }
+    .news-date { font-size: 0.9rem; color: #888; margin-bottom: 0.2rem; }
+    .news-tags { margin-bottom: 0.5rem; }
+    .tag { display: inline-block; background-color: #ffe4ec; color: #d6336c; padding: 2px 8px; margin-right: 6px; border-radius: 999px; font-size: 0.75rem; }
+    .news-title { font-weight: bold; font-size: 1.1rem; }
+  </style>
+</head>
+<body>
+  <h1>📰 ニュース一覧</h1>
+  <div id="news-container">読み込み中…</div>
+
+  <script>
+    fetch("news.json")
+      .then(response => response.json())
+      .then(data => {
+        const container = document.getElementById("news-container");
+        container.innerHTML = "";
+
+        data.sort((a, b) => b.date.localeCompare(a.date));
+
+        data.forEach(item => {
+          const div = document.createElement("div");
+          div.className = "news";
+
+          const date = document.createElement("div");
+          date.className = "news-date";
+          date.textContent = formatDate(item.date);
+
+          const tags = document.createElement("div");
+          tags.className = "news-tags";
+          item.tags.forEach(tag => {
+            const tagSpan = document.createElement("span");
+            tagSpan.className = "tag";
+            tagSpan.textContent = tag;
+            tags.appendChild(tagSpan);
+          });
+
+          const title = document.createElement("div");
+          title.className = "news-title";
+          title.textContent = item.title;
+
+          div.appendChild(date);
+          div.appendChild(tags);
+          div.appendChild(title);
+          container.appendChild(div);
+        });
+      });
+
+    function formatDate(isoStr) {
+      const [y, m, d] = isoStr.split("-");
+      return `${y}年${m}月${d}日`;
+    }
+  </script>
+</body>
+</html>

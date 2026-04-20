@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja" class="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+  <link rel="stylesheet" href="/index.css" />
+</head>
+
+<style>
+  :root {
+    --icon-content-light: "🌸";
+    --icon-content-dark: "🌙";
+  }
+  
+  html.light {
+    --icon-content: var(--icon-content-light);
+  }
+  html.dark {
+    --icon-content: var(--icon-content-dark);
+  }
+
+  .icon::before {
+    content: var(--icon-content);
+    margin-right: 0.2em;
+  }
+  .indent-block {
+    display: block;
+    position: relative;
+    padding-left: 1.5em; /* インデント幅 */
+  }
+
+  .indent-block .icon {
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+
+  .link-list {
+    list-style: none;
+    padding: 0;
+    margin: 0em;
+  }
+
+  .link-list li::before {
+    content: var(--icon-content);
+    margin-right: 0.5em;
+  }
+
+  .link-list li {
+      margin-bottom: 1.0em;
+  }
+
+</style>
+
+
+<body>
+  <div id="header"></div>
+  <div class="content-wrapper">
+
+  <main>
+    <section id="cv">
+      <h2>CV</h2>
+        <div class="indent-block">
+          <span class="icon"></span> <b> Name:</b><br>
+          Masahiro Fukuda<br> 
+        </div>
+        <br>
+
+        <div class="indent-block">
+          <span class="icon"></span> <b> Nationality:</b><br>
+          Japan<br> 
+        </div>
+        <br>
+
+        <div class="indent-block">
+          <span class="icon"></span><b>  Affiliation:</b> <br>
+          Research Associate of the Numerical Materials Research Laboratory, <br>
+          Institute for Solid State Physics, <br>
+          University of Tokyo  <br>
+          5-1-5 Kashiwanoha, Kashiwa, Chiba 2778581, JAPAN <br>
+        </div>
+
+        <br>
+        <div class="indent-block">
+          <span class="icon"></span><b> Major field:</b> <br>
+          condensed matter physics, electronic structure calculation, theoretical chemistry, quantum chemistry, quantum field theory, quantum electrodynamics <br>
+        </div>
+        <br>
+
+        <div class="indent-block">
+          <span class="icon"></span><b> Education:</b> <br>
+          4/2007 - 3/2011: Undergraduate Program. Undergraduate School of Engineering Science, Under Course Program of Mechanical and Systems Engineering, Kyoto University <br>
+          4/2011 - 3/2013: Master Program. Department of Micro Engineering, Graduate School of Engineering, Kyoto University <br>
+          4/2013 - 5/2016: Doctorial Program. Department of Micro Engineering, Graduate School of Engineering, Kyoto University <br>
+        </div>
+        <br>
+
+        <div class="indent-block">
+          <span class="icon"></span><b> Research and professional experience:</b> <br>
+          4/2014 - 3/2016: Research Fellow (DC2) of the Japan Society for the Promotion of Science (JSPS), Kyoto University, Graduate School of Engineering, Kyoto University <br>
+          6/2016 - 3/2019: Project Researcher of the Center of Computational Materials Science, Institute for Solid State Physics, University of Tokyo <br>
+          4/2019 - 3/2026: Research Associate of the Material Design and Characterization Laboratory, Institute for Solid State Physics, University of Tokyo <br>
+          4/2026 - present: Research Associate of the Numerical Materials Research Laboratory, Institute for Solid State Physics, University of Tokyo <br>
+        </div>
+        <br>
+
+        <div class="indent-block">
+          <span class="icon"></span><b> Awards:</b> <br>
+          2011: The Hatakeyama Award, the Japan Society of Mechanical Engineers (JSME) <br>
+          2013: The Mazume Research Encouragement Prize award, the Graduate School of Engineering, Kyoto University <br>
+          2023: HPCI Software Award, Grand Prize, Computational Materials Science Software Dissemination Team: MateriApps <br>
+        </div>
+        <br>
+
+        <div class="indent-block">
+          <span class="icon"></span><b> Membership of academic societies:</b> <br>
+          Physical Society of Japan (JPS) <br>
+          Japan Society of Mechanical Engineer (JSME) <br>
+        </div>
+        <br>
+
+
+    </section>
+  </main>
+
+  </div>
+
+  <div id="footer"></div>
+
+   <script src="/components/main.js"></script>
+
+</body>
+</html>

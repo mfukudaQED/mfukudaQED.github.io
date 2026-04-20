@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>ニュース管理ページ</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #fff8fc;
+      padding: 2rem;
+    }
+
+    h1 {
+      margin-bottom: 1rem;
+    }
+
+    .form-section {
+      background: #ffeef7;
+      padding: 1rem;
+      border-radius: 12px;
+      margin-bottom: 2rem;
+    }
+
+    label {
+      display: block;
+      margin-top: 0.5rem;
+      font-weight: bold;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 0.5rem;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      margin-top: 0.2rem;
+    }
+
+    button {
+      margin-top: 1rem;
+      background-color: #ffb3d1;
+      border: none;
+      padding: 0.5rem 1rem;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .news {
+      border-left: 4px solid #ffc0cb;
+      padding-left: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .news-date {
+      font-size: 0.9rem;
+      color: #888;
+      margin-bottom: 0.2rem;
+    }
+
+    .news-tags {
+      margin-bottom: 0.5rem;
+    }
+
+    .tag {
+      display: inline-block;
+      background-color: #ffe4ec;
+      color: #d6336c;
+      padding: 2px 8px;
+      margin-right: 6px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+    }
+
+    .news-title {
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>📝 ニュース入力フォーム</h1>
+
+  <div class="form-section">
+    <label for="news-date">日付（YYYY-MM-DD）</label>
+    <input type="date" id="news-date" required />
+
+    <label for="news-tags">タグ（カンマ区切り）</label>
+    <input type="text" id="news-tags" placeholder="例: 論文,イベント" />
+
+    <label for="news-title">タイトル / 内容</label>
+    <textarea id="news-title" rows="2" placeholder="ニュースの内容を書いてね！"></textarea>
+
+    <button onclick="addNews()">追加する♡</button>
+  </div>
+
+  <h2>📰 ニュース一覧</h2>
+  <div id="news-container"></div>
+
+  <script>
+    // Initialize news list
+    const newsData = [];
+
+    /**
+     * Add a new news item from form inputs
+     */
+    function addNews() {
+      const date = document.getElementById('news-date').value;
+      const tags = document.getElementById('news-tags').value.split(',').map(tag => tag.trim()).filter(Boolean);
+      const title = document.getElementById('news-title').value.trim();
+
+      if (!date || !title) {
+        alert("日付とタイトルは必須だよ〜！(>_<)");
+        return;
+      }
+
+      newsData.push({ date, tags, title });
+      renderNews();
+
+      // Clear inputs
+      document.getElementById('news-date').value = '';
+      document.getElementById('news-tags').value = '';
+      document.getElementById('news-title').value = '';
+    }
+
+    /**
+     * Render all news items
+     */
+    function renderNews() {
+      const container = document.getElementById('news-container');
+      container.innerHTML = '';  // Clear previous items
+
+      // Sort by newest first
+      const sorted = [...newsData].sort((a, b) => b.date.localeCompare(a.date));
+
+      sorted.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'news';
+
+        const date = document.createElement('div');
+        date.className = 'news-date';
+        date.textContent = formatDate(item.date);
+
+        const tags = document.createElement('div');
+        tags.className = 'news-tags';
+        item.tags.forEach(tag => {
+          const tagSpan = document.createElement('span');
+          tagSpan.className = 'tag';
+          tagSpan.textContent = tag;
+          tags.appendChild(tagSpan);
+        });
+
+        const title = document.createElement('div');
+        title.className = 'news-title';
+        title.textContent = item.title;
+
+        div.appendChild(date);
+        div.appendChild(tags);
+        div.appendChild(title);
+        container.appendChild(div);
+      });
+    }
+
+    /**
+     * Format date as YYYY年MM月DD日
+     * @param {string} isoStr
+     * @returns {string}
+     */
+    function formatDate(isoStr) {
+      const [y, m, d] = isoStr.split('-');
+      return `${y}年${m}月${d}日`;
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>付箋配置ツール with JSON💖</title>
+    <!--
+    body { margin: 0; background-color: #fff0f5; font-family: sans-serif; }
+    -->
+  <link rel="stylesheet" href="../index.css" />
+  <style>
+    .note {
+      width: 200px; height: 200px; padding: 10px; position: absolute;
+      border-radius: 10px; box-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+      cursor: move; user-select: none; overflow: auto; white-space: pre-wrap;
+    }
+
+    .note code {
+      font-family: monospace;
+      background-color: rgba(0,0,0,0.05);
+      padding: 2px 4px;
+      border-radius: 4px;
+      white-space: pre-wrap;
+    }
+
+    .resizer {
+      width: 12px;
+      height: 12px;
+      background: #888;
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      cursor: se-resize;
+      border-radius: 3px;
+      z-index: 10;
+    }
+
+    #controls {
+      position: fixed; bottom: 10px; left: 10px; z-index: 999;
+    }
+    #output { white-space: pre-wrap; margin-top: 10px; font-size: 0.9em; }
+    button2, label {
+      background-color: #5fa382; border: none; color: white;
+      padding: 8px 12px; border-radius: 20px; cursor: pointer;
+      margin-right: 10px; display: inline-block;
+    }
+    input[type="file"] { display: none; }
+  </style>
+</head>
+
+<body>
+  <header>
+    <button onclick="toggleMenu()" class="menu-toggle">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" height="32" width="32"><g class="nc-int-icon js-nc-int-icon"><g class="nc-int-icon-a"><defs></defs><title>bars_24</title><g id="icon"><line class="cls-2" x1="10" y1="12" x2="38" y2="12"></line><line class="cls-2" x1="10" y1="24" x2="38" y2="24"></line><line class="cls-2" x1="10" y1="36" x2="38" y2="36"></line></g></g><g class="nc-int-icon-b"><defs><style>.cls-1,.cls-2{fill:none;}.cls-2{stroke:#000;stroke-linecap:round;stroke-linejoin:round;stroke-width:4px;}</style></defs><title>cross_24</title><g id="icon"><line class="cls-2" x1="12.13" y1="12.63" x2="36.13" y2="36.13"></line><line class="cls-2" x1="12.38" y1="36.38" x2="35.88" y2="12.38"></line></g></g></g><script>function initIntIcon(i){if(i.classList.contains("js-nc-int-icon-loaded")) return;i.classList.add("js-nc-int-icon-loaded");i.closest("svg").addEventListener("click",function(n){i.classList.toggle("nc-int-icon-state-b")});};var intIcons=document.getElementsByClassName("js-nc-int-icon");for(var i=0;intIcons.length>i;i++){initIntIcon(intIcons[i]);}</script><style>.nc-int-icon{position:relative;}.nc-int-icon-b{position: absolute;top: calc(50% - 0.5em);left: calc(50% - 0.5em);opacity: 0;}.nc-int-icon-state-b .nc-int-icon-a{opacity: 0;}.nc-int-icon-state-b .nc-int-icon-b{opacity: 1;}</style></svg>
+    </button>
+            <!--
+    <div class="profile-icon-wrapper">
+      <img src="./images/fukuda_icon.png" alt="Profile Icon" class="profile-icon" />
+    </div>
+                -->
+    <h1>
+      <div class="profile">
+      <span class="profile-icon-wrapper">
+        <img src="../images/fukuda_icon.png" alt="Profile Icon" class="profile-icon" />
+      </span>
+      Masahiro FUKUDA
+      </div>
+    </h1>
+    <div class="toggle-container">
+      <button onclick="toggleTheme()">
+        <svg version="1.1" id="Icons" class="toggle-icon" xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 32 32" xml:space="preserve">
+        <style type="text/css">
+          .st0{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;}
+        </style>
+        <line class="st0" x1="16" y1="3" x2="16" y2="29"/>
+        <path class="st0" d="M16,23c-3.87,0-7-3.13-7-7s3.13-7,7-7"/>
+        <line class="st0" x1="6.81" y1="6.81" x2="8.93" y2="8.93"/>
+        <line class="st0" x1="3" y1="16" x2="6" y2="16"/>
+        <line class="st0" x1="6.81" y1="25.19" x2="8.93" y2="23.07"/>
+        <path class="st0" d="M16,12.55C17.2,10.43,19.48,9,22.09,9c0.16,0,0.31,0.01,0.47,0.02c-1.67,0.88-2.8,2.63-2.8,4.64
+          c0,2.9,2.35,5.25,5.25,5.25c1.6,0,3.03-0.72,3.99-1.85C28.48,20.43,25.59,23,22.09,23c-2.61,0-4.89-1.43-6.09-3.55"/>
+        </svg>     
+      </button>
+    </div>
+    <nav>
+      <ul id="menu">
+        <li><a href="index.html">Top</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="software.html">Software</a></li>
+        <li><a href="cv.html">CV</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="link.html">Link</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div id="controls">
+    <label for="jsonInput">📂 JSON読込</label>
+    <input type="file" id="jsonInput" accept=".json" />
+    <button2 onclick="addNote()">＋付箋追加</button2>
+    <button2 onclick="saveNotes()">💾 JSON保存</button2>
+    <button2 onclick="saveNotesSplit()">💾 CSS保存</button2>
+  </div>
+
+  <script>
+    // Theme toggle
+    function toggleTheme() {
+      const html = document.documentElement;
+      html.classList.toggle('dark');
+      html.classList.toggle('light');
+      localStorage.setItem('theme', html.className);
+    }
+
+    // Hamburger menu toggle
+    function toggleMenu() {
+      document.getElementById('menu').classList.toggle('show');
+    }
+
+    // Load saved theme
+    window.onload = function() {
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme) document.documentElement.className = savedTheme;
+    };
+  </script>
+
+<script src="arrange_notes.js"></script>
+<script src="resize.js"></script>
+</body>
+</html>

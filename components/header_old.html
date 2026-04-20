@@ -1,0 +1,181 @@
+<header>
+  <button onclick="toggleMenu()" class="menu-toggle">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" height="32" width="32"><g class="nc-int-icon js-nc-int-icon"><g class="nc-int-icon-a"><defs></defs><title>bars_24</title><g id="icon"><line class="cls-2" x1="10" y1="12" x2="38" y2="12"></line><line class="cls-2" x1="10" y1="24" x2="38" y2="24"></line><line class="cls-2" x1="10" y1="36" x2="38" y2="36"></line></g></g><g class="nc-int-icon-b"><defs><style>.cls-1,.cls-2{fill:none;}.cls-2{stroke:#000;stroke-linecap:round;stroke-linejoin:round;stroke-width:4px;}</style></defs><title>cross_24</title><g id="icon"><line class="cls-2" x1="12.13" y1="12.63" x2="36.13" y2="36.13"></line><line class="cls-2" x1="12.38" y1="36.38" x2="35.88" y2="12.38"></line></g></g></g><script>function initIntIcon(i){if(i.classList.contains("js-nc-int-icon-loaded")) return;i.classList.add("js-nc-int-icon-loaded");i.closest("svg").addEventListener("click",function(n){i.classList.toggle("nc-int-icon-state-b")});};var intIcons=document.getElementsByClassName("js-nc-int-icon");for(var i=0;intIcons.length>i;i++){initIntIcon(intIcons[i]);}</script><style>.nc-int-icon{position:relative;}.nc-int-icon-b{position: absolute;top: calc(50% - 0.5em);left: calc(50% - 0.5em);opacity: 0;}.nc-int-icon-state-b .nc-int-icon-a{opacity: 0;}.nc-int-icon-state-b .nc-int-icon-b{opacity: 1;}</style></svg>
+  </button>
+          <!--
+  <div class="profile-icon-wrapper">
+    <img src="./images/fukuda_icon.png" alt="Profile Icon" class="profile-icon" />
+  </div>
+              -->
+  <h1>
+    <div class="profile">
+    <span class="profile-icon-wrapper">
+      <img src="/images/fukuda_icon.png" alt="Profile Icon" class="profile-icon" />
+    </span>
+    Masahiro FUKUDA
+    </div>
+  </h1>
+  <!--
+  <div id="lang-switch" class="lang-switch">
+    <button onclick="toggle_lang()" class="lang-button">EN/JP</button>
+  </div>
+  -->
+  <div id="lang-switch" class="lang-switch">
+    <button onclick="toggleLangAndMenu()" class="lang-button">EN/JP</button>
+  </div>
+
+  <div class="toggle-container">
+    <button onclick="toggleTheme()">
+      <svg version="1.1" id="Icons" class="toggle-icon" xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 32 32" xml:space="preserve">
+      <style type="text/css">
+        .st0{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;}
+      </style>
+      <line class="st0" x1="16" y1="3" x2="16" y2="29"/>
+      <path class="st0" d="M16,23c-3.87,0-7-3.13-7-7s3.13-7,7-7"/>
+      <line class="st0" x1="6.81" y1="6.81" x2="8.93" y2="8.93"/>
+      <line class="st0" x1="3" y1="16" x2="6" y2="16"/>
+      <line class="st0" x1="6.81" y1="25.19" x2="8.93" y2="23.07"/>
+      <path class="st0" d="M16,12.55C17.2,10.43,19.48,9,22.09,9c0.16,0,0.31,0.01,0.47,0.02c-1.67,0.88-2.8,2.63-2.8,4.64
+        c0,2.9,2.35,5.25,5.25,5.25c1.6,0,3.03-0.72,3.99-1.85C28.48,20.43,25.59,23,22.09,23c-2.61,0-4.89-1.43-6.09-3.55"/>
+      </svg>     
+    </button>
+  </div>
+  <nav>
+    <ul id="menu">
+      <li><a href="/index.html">Home</a></li>
+      <li><a href="/pages/research.html">Research</a></li>
+      <li><a href="/pages/publications.html">Publications</a></li>
+      <li><a href="/pages/software.html">Software</a></li>
+      <li><a href="/pages/cv.html">CV</a></li>
+      <li><a href="/pages/contact.html">Contact</a></li>
+      <li><a href="/pages/link.html">Links</a></li>
+    </ul>
+  </nav>
+
+</header>
+
+<style>
+  .lang-switch {
+    margin-left: auto;
+    margin-right: 1rem;
+  }
+
+  .lang-button {
+    padding: 0.4rem 0.6rem;
+    font-size: 1rem;
+    font-weight: bold;
+    font-family: 'Futura', sans-serif;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }  
+</style>
+
+<!--
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    const path = window.location.pathname;
+    let switchUrl = '';
+    let label = '';
+
+    if (path === '/' || path.endsWith('/index.html')) {
+      // 日本語トップ → 英語トップ
+      switchUrl = '/pages_en/index.html';
+      label = 'EN';
+    } else if (path.includes('/pages_en/')) {
+      // 英語ページ → 日本語ページ
+      switchUrl = path.replace('/pages_en/', '/pages/');
+      label = 'JP';
+    } else if (path.includes('/pages/')) {
+      // 日本語ページ → 英語ページ
+      switchUrl = path.replace('/pages/', '/pages_en/');
+      label = 'EN';
+    }
+
+    if (switchUrl && label) {
+      const btn = document.createElement('a');
+      btn.href = switchUrl;
+      btn.innerText = label;
+      btn.className = 'lang-button';
+
+      const switchDiv = document.getElementById('lang-switch');
+      switchDiv.classList.add('lang-switch');
+      switchDiv.appendChild(btn);
+    }
+  });
+</script>
+-->
+
+
+<script>
+  // 言語切り替え処理
+  function toggleLang() {
+    const path = location.pathname;
+    let targetUrl = path;
+
+    if (path === '/' || path.endsWith('/index.html')) {
+      // 日本語トップ → 英語トップ
+      localStorage.setItem('lang', 'en');
+      targetUrl = '/pages_en/index.html';
+    } else if (path.includes('/pages_en/')) {
+      // 英語ページ → 日本語ページ
+      localStorage.setItem('lang', 'jp');
+      targetUrl = path.replace('/pages_en/', '/pages/');
+    } else if (path.includes('/pages/')) {
+      // 日本語ページ → 英語ページ
+      localStorage.setItem('lang', 'en');
+      targetUrl = path.replace('/pages/', '/pages_en/');
+    }
+
+    location.href = targetUrl; // ページ遷移
+  }
+
+  // ページ読み込み時にメニューを現在の言語に合わせる
+  window.addEventListener('DOMContentLoaded', () => {
+    const lang = localStorage.getItem('lang') || 'jp';
+    const menuLinks = document.querySelectorAll('#menu a');
+
+    menuLinks.forEach(link => {
+      let href = link.getAttribute('href');
+      if (lang === 'en' && href.startsWith('/pages/') && !href.includes('/pages_en/')) {
+        link.setAttribute('href', href.replace('/pages/', '/pages_en/'));
+      } else if (lang === 'jp' && href.startsWith('/pages_en/')) {
+        link.setAttribute('href', href.replace('/pages_en/', '/pages/'));
+      }
+    });
+
+    // EN/JPボタンを生成（現在のURLを基に）
+    const path = window.location.pathname;
+    let switchUrl = '';
+    let label = '';
+
+    if (path === '/' || path.endsWith('/index.html')) {
+      switchUrl = '/pages_en/index.html';
+      label = 'EN';
+    } else if (path.includes('/pages_en/')) {
+      switchUrl = path.replace('/pages_en/', '/pages/');
+      label = 'JP';
+    } else if (path.includes('/pages/')) {
+      switchUrl = path.replace('/pages/', '/pages_en/');
+      label = 'EN';
+    }
+
+    if (switchUrl && label) {
+      const btn = document.createElement('a');
+      btn.href = switchUrl;
+      btn.innerText = label;
+      btn.className = 'lang-button';
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        toggleLang();
+      });
+
+      const switchDiv = document.getElementById('lang-switch');
+      switchDiv.innerHTML = ''; // 元のボタン削除
+      switchDiv.appendChild(btn);
+    }
+  });
+</script>
+
+

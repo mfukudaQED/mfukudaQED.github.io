@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja" class="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+  <link rel="stylesheet" href="/index.css" />
+</head>
+
+<style>
+  :root {
+    --icon-content-light: "🌸";
+    --icon-content-dark: "🌙";
+  }
+  
+  html.light {
+    --icon-content: var(--icon-content-light);
+  }
+  html.dark {
+    --icon-content: var(--icon-content-dark);
+  }
+
+  .link-list {
+    list-style: none;
+    padding: 0;
+    margin: 0em;
+  }
+
+  .link-list li::before {
+    content: var(--icon-content);
+    margin-right: 0.5em;
+  }
+
+  .link-list li {
+      margin-bottom: 1.0em;
+  }
+
+</style>
+
+
+<body>
+  <div id="header"></div>
+  <div class="content-wrapper">
+
+  <main>
+    <section id="links">
+      <h2>Links</h2>
+      <ul class="link-list">
+        <li><a class="link" href="https://t-ozaki.issp.u-tokyo.ac.jp/index_jp.html">尾崎研究室</a></li>
+        <li><a class="link" href="https://mdcl.issp.u-tokyo.ac.jp/scc">物性研 大型計算機室</a></li>
+        <li><a class="link" href="https://mfukudaqed.github.io/Tachibana_Lab_HP">立花研究室</a></li>
+            
+      </ul>
+    </section>
+  </main>
+
+  </div>
+
+  <div id="footer"></div>
+
+   <script src="/components/main.js"></script>
+
+</body>
+</html>

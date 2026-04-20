@@ -1,0 +1,129 @@
+<header>
+  <!-- Menu toggle button -->
+  <button onclick="toggleMenu()" class="menu-toggle">
+    <!-- Icon -->
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" height="32" width="32">
+      <g class="nc-int-icon js-nc-int-icon">
+        <g class="nc-int-icon-a">
+          <title>bars_24</title>
+          <line class="cls-2" x1="10" y1="12" x2="38" y2="12"></line>
+          <line class="cls-2" x1="10" y1="24" x2="38" y2="24"></line>
+          <line class="cls-2" x1="10" y1="36" x2="38" y2="36"></line>
+        </g>
+        <g class="nc-int-icon-b">
+          <title>cross_24</title>
+          <line class="cls-2" x1="12.13" y1="12.63" x2="36.13" y2="36.13"></line>
+          <line class="cls-2" x1="12.38" y1="36.38" x2="35.88" y2="12.38"></line>
+        </g>
+      </g>
+    </svg>
+  </button>
+
+  <h1>
+    <div class="profile">
+      <span class="profile-icon-wrapper">
+        <img src="/images/fukuda_icon.png" alt="Profile Icon" class="profile-icon" />
+      </span>
+      Masahiro FUKUDA
+    </div>
+  </h1>
+
+  <!-- Language switch -->
+  <div id="lang-switch" class="lang-switch">
+    <button onclick="toggleLang()" class="lang-button">EN/JP</button>
+  </div>
+
+  <!-- Theme toggle -->
+  <div class="toggle-container">
+    <button onclick="toggleTheme()">
+      🌗
+    </button>
+  </div>
+
+  <!-- Menu -->
+  <nav>
+    <ul id="menu">
+      <li><a href="/index.html">Home</a></li>
+      <li><a href="/pages/research.html">Research</a></li>
+      <li><a href="/pages/publications.html">Publications</a></li>
+      <li><a href="/pages/software.html">Software</a></li>
+      <li><a href="/pages/cv.html">CV</a></li>
+      <li><a href="/pages/contact.html">Contact</a></li>
+      <li><a href="/pages/link.html">Links</a></li>
+    </ul>
+  </nav>
+</header>
+
+<style>
+  .lang-switch {
+    margin-left: auto;
+    margin-right: 1rem;
+  }
+  .lang-button {
+    padding: 0.4rem 0.6rem;
+    font-size: 1rem;
+    font-weight: bold;
+    font-family: 'Futura', sans-serif;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+</style>
+
+<script>
+  /**
+   * Language toggle with menu update + page redirect
+   */
+  function toggleLang() {
+    const path = location.pathname;
+    let targetUrl = path;
+    let lang;
+
+    if (path === '/' || path.endsWith('/index.html')) {
+      lang = 'en';
+      targetUrl = '/pages_en/index.html';
+    } else if (path.includes('/pages_en/')) {
+      lang = 'jp';
+      targetUrl = path.replace('/pages_en/', '/pages/');
+    } else if (path.includes('/pages/')) {
+      lang = 'en';
+      targetUrl = path.replace('/pages/', '/pages_en/');
+    }
+
+    localStorage.setItem('lang', lang);
+    location.href = targetUrl; // Redirect
+  }
+
+  /**
+   * Update menu links according to stored language
+   */
+  function updateMenuLinks(lang) {
+    const menuLinks = document.querySelectorAll('#menu a');
+    menuLinks.forEach(link => {
+      let href = link.getAttribute('href');
+      if (lang === 'en' && href.startsWith('/pages/') && !href.includes('/pages_en/')) {
+        link.setAttribute('href', href.replace('/pages/', '/pages_en/'));
+      } else if (lang === 'jp' && href.startsWith('/pages_en/')) {
+        link.setAttribute('href', href.replace('/pages_en/', '/pages/'));
+      }
+    });
+  }
+
+  /**
+   * Init menu + lang button on load
+   */
+  window.addEventListener('DOMContentLoaded', () => {
+    const lang = localStorage.getItem('lang') || 'jp';
+    updateMenuLinks(lang);
+
+    // Update lang button label
+    const path = location.pathname;
+    let label = 'EN';
+    if (path.includes('/pages_en/')) {
+      label = 'JP';
+    }
+    const btn = document.querySelector('#lang-switch button');
+    if (btn) btn.textContent = label;
+  });
+</script>
+

@@ -1,0 +1,46 @@
+<!-- admin.html -->
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>ニュース追加</title>
+</head>
+<body>
+  <h1>📝 ニュース入力フォーム</h1>
+
+  <label>日付</label><br>
+  <input type="date" id="news-date"><br>
+
+  <label>タグ（カンマ区切り）</label><br>
+  <input type="text" id="news-tags"><br>
+
+  <label>本文・タイトル</label><br>
+  <textarea id="news-title" rows="3" cols="40"></textarea><br>
+
+  <button onclick="submitNews()">追加！</button>
+
+  <script>
+    function submitNews() {
+      const date = document.getElementById("news-date").value;
+      const title = document.getElementById("news-title").value.trim();
+      const tags = document.getElementById("news-tags").value.split(',').map(t => t.trim());
+
+      if (!date || !title) {
+        alert("日付と本文は必須だよ〜！");
+        return;
+      }
+
+      const data = { date, title, tags };
+
+      fetch("save_news.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      })
+      .then(res => res.text())
+      .then(msg => alert(msg))
+      .catch(err => alert("エラーが起きたかも！😭 " + err));
+    }
+  </script>
+</body>
+</html>

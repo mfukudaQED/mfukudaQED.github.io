@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>ニュース一覧</title>
+  <style>
+    body { font-family: sans-serif; padding: 2rem; background: #fff8fc; }
+    .news { border-left: 4px solid #ffc0cb; padding-left: 1rem; margin-bottom: 1.5rem; }
+    .news-date { font-size: 0.9rem; color: #888; margin-bottom: 0.2rem; }
+    .news-tags { margin-bottom: 0.5rem; }
+    .tag { display: inline-block; background-color: #ffe4ec; color: #d6336c; padding: 2px 8px; margin-right: 6px; border-radius: 999px; font-size: 0.75rem; }
+    .news-title { font-weight: bold; font-size: 1.1rem; }
+  </style>
+</head>
+<body>
+  <h1>📰 ニュース一覧</h1>
+  <div id="news-container"></div>
+
+  <script>
+    /**
+     * Load news from localStorage
+     */
+    function loadNews() {
+      const data = localStorage.getItem("newsData");
+      if (!data) return [];
+
+      try {
+        return JSON.parse(data);
+      } catch (e) {
+        console.error("データの読み込みに失敗しちゃった…💦", e);
+        return [];
+      }
+    }
+
+    /**
+     * Render all news
+     */
+    function renderNews(newsData) {
+      const container = document.getElementById("news-container");
+      container.innerHTML = "";
+
+      newsData.sort((a, b) => b.date.localeCompare(a.date));
+
+      newsData.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "news";
+
+        const date = document.createElement("div");
+        date.className = "news-date";
+        date.textContent = formatDate(item.date);
+
+        const tags = document.createElement("div");
+        tags.className = "news-tags";
+        item.tags.forEach(tag => {
+          const tagSpan = document.createElement("span");
+          tagSpan.className = "tag";
+          tagSpan.textContent = tag;
+          tags.appendChild(tagSpan);
+        });
+
+        const title = document.createElement("div");
+        title.className = "news-title";
+        title.textContent = item.title;
+
+        div.appendChild(date);
+        div.appendChild(tags);
+        div.appendChild(title);
+        container.appendChild(div);
+      });
+    }
+
+    function formatDate(iso) {
+      const [y, m, d] = iso.split("-");
+      return `${y}年${m}月${d}日`;
+    }
+
+    renderNews(loadNews());
+  </script>
+</body>
+</html>

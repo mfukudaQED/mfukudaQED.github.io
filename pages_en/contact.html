@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja" class="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+  <link rel="stylesheet" href="/index.css" />
+</head>
+
+<style>
+  :root {
+    --icon-content-light: "🌸";
+    --icon-content-dark: "🌙";
+  }
+  
+  html.light {
+    --icon-content: var(--icon-content-light);
+  }
+  html.dark {
+    --icon-content: var(--icon-content-dark);
+  }
+
+  .link-list {
+    list-style: none;
+    padding: 0;
+    margin: 0em;
+  }
+
+  .link-list li::before {
+    content: var(--icon-content);
+    margin-right: 0.5em;
+  }
+
+  .link-list li {
+      margin-bottom: 1.0em;
+  }
+  .no-spam {
+    display: none;
+  }
+
+  .email-format {
+    color: var(--link-color);
+  }
+</style>
+
+
+<body>
+  <div id="header"></div>
+  <div class="content-wrapper">
+
+  <main>
+    <section id="contact">
+      <h2>Contact</h2>
+      <ul>
+        ISSP, The University of Tokyo</br>
+        5-1-5 Kashiwanoha, Kashiwa, Chiba 2778581, JAPAN</br>
+        Ozaki laboratory A420</br>
+        Masahiro FUKUDA</br>
+        <p id="email"></p>
+      </ul>
+      <script>
+        // Split and join so bots can't find full address
+        const user = "masahiro.fukuda";
+        const domain = "issp.u-tokyo.ac.jp";
+        document.getElementById("email").innerHTML =
+          `<a class="email-format" href="mailto:${user}@${domain}">${user}<span class="no-spam">asdaonf$#h@</span>@${domain}</a>`;
+      </script>
+    </section>
+ 
+  </main>
+
+  </div>
+
+  <div id="footer"></div>
+
+   <script src="/components/main.js"></script>
+
+</body>
+</html>

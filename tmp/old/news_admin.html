@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>ニュース管理</title>
+  <style>
+    body { font-family: sans-serif; background: #fdf0f8; padding: 2rem; }
+    label { display: block; margin-top: 1rem; font-weight: bold; }
+    input, textarea { width: 100%; padding: 0.5rem; border-radius: 6px; border: 1px solid #ccc; margin-top: 0.2rem; }
+    button { margin-top: 1rem; background-color: #ffb3d1; border: none; padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>📝 ニュース管理フォーム</h1>
+
+  <label for="news-date">日付</label>
+  <input type="date" id="news-date">
+
+  <label for="news-tags">タグ（カンマ区切り）</label>
+  <input type="text" id="news-tags">
+
+  <label for="news-title">タイトル・本文</label>
+  <textarea id="news-title" rows="2"></textarea>
+
+  <button onclick="saveNews()">追加する♡</button>
+
+  <script>
+    function saveNews() {
+      const date = document.getElementById('news-date').value;
+      const title = document.getElementById('news-title').value.trim();
+      const tags = document.getElementById('news-tags').value.split(',').map(t => t.trim()).filter(t => t);
+
+      if (!date || !title) {
+        alert("日付とタイトルは必須だよ〜！");
+        return;
+      }
+
+      const newItem = { date, title, tags };
+      const existing = JSON.parse(localStorage.getItem("newsData") || "[]");
+      existing.push(newItem);
+      localStorage.setItem("newsData", JSON.stringify(existing));
+
+      alert("追加したよ〜！✨");
+      document.getElementById('news-date').value = '';
+      document.getElementById('news-tags').value = '';
+      document.getElementById('news-title').value = '';
+    }
+  </script>
+</body>
+</html>
